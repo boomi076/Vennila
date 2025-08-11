@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact Us - Vennila Restaurant</title>
+  <meta name="description" content="Contact Vennila Restaurant for reservations, catering, feedback, and events. Book a table, find our location, or get directions." />
+
+  <!--
+    Step-by-step, point-by-point contact page code for Vennila Restaurant.
+    Each numbered HTML comment below corresponds to the user's requested step number.
+  -->
+
+  <!-- Basic responsive styling (internal CSS so you can paste into any project) -->
+  <style>
+    :root{--accent:#c0392b;--muted:#666;--bg:#fafafa}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;line-height:1.45;margin:0;background:var(--bg);color:#111}
+    .container{max-width:1100px;margin:32px auto;padding:20px}
+    header{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+    h1{margin:0;font-size:28px}
+    .subtitle{color:var(--muted);margin:0}
+
+    .grid{display:grid;grid-template-columns:1fr;gap:18px}
+    @media(min-width:880px){.grid{grid-template-columns:1fr 420px}}
+
+    .card{background:#fff;border-radius:10px;padding:18px;box-shadow:0 6px 20px rgba(15,15,15,0.06)}
+    .info-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+    .info-item{display:flex;gap:12px;align-items:flex-start}
+    .label{font-weight:600}
+    .muted{color:var(--muted);font-size:14px}
+
+    form .row{display:flex;gap:12px}
+    form .row .field{flex:1}
+    input,textarea,select{width:100%;padding:10px;border:1px solid #e6e6e6;border-radius:6px;font-size:14px}
+    textarea{min-height:110px;resize:vertical}
+    button.primary{background:var(--accent);color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
+    small.note{display:block;color:var(--muted);margin-top:8px}
+
+    .map-wrap{height:220px;border-radius:8px;overflow:hidden}
+    .socials{display:flex;gap:10px}
+    .socials a{padding:8px 10px;border-radius:6px;border:1px solid #eee;text-decoration:none;color:#111;font-size:14px}
+
+    .footer-line{margin-top:12px;font-size:13px;color:var(--muted)}
+    .success{background:#e9f7ef;border-left:4px solid #2ecc71;padding:10px;border-radius:6px;color:#064e3b}
+  </style>
+
+  <!-- Step 3 + Step 4 + Step 5: Structured data for search engines with address, phone, email, hours, social links -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Vennila Restaurant",
+    "telephone": "+91-XXXXXXXXXX",
+    "email": "contact@vennilarestaurant.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "[Street Name]",
+      "addressLocality": "[Area]",
+      "addressRegion": "[City]",
+      "postalCode": "[PINCODE]",
+      "addressCountry": "IN"
+    },
+    "openingHours": ["Mo-Su 08:00-23:00"],
+    "sameAs": ["https://www.facebook.com/vennilarestaurant","https://www.instagram.com/vennilarestaurant"]
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Step 1: Page title -->
+    <header>
+      <h1>Contact Us</h1>
+
+      <!-- Step 2: Short subtitle -->
+      <p class="subtitle">We’d love to hear from you — reservations, catering, or feedback.</p>
+    </header>
+
+    <main class="grid">
+      <!-- Left column: form and map -->
+      <section class="card" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Book a Table / Contact Form</h2>
+
+        <!-- Step 7: Reservation steps (displayed as small instruction list) -->
+        <ol class="muted" style="margin:8px 0 16px 0;padding-left:18px">
+          <li>Call/WhatsApp → Fill the form → Receive confirmation via SMS/Email</li>
+        </ol>
+
+        <!-- Step 8: Online reservation CTA (a button that focuses the form) -->
+        <button class="primary" type="button" onclick="document.getElementById('name').focus()">Book a Table</button>
+
+        <hr style="margin:14px 0">
+
+        <!-- Step 9: Contact form fields -->
+        <form id="contactForm" autocomplete="on" novalidate>
+
+          <div class="row">
+            <div class="field">
+              <label for="name" class="label">Full Name *</label>
+              <input id="name" name="name" type="text" required placeholder="Your full name" />
+            </div>
+            <div class="field">
+              <label for="phone" class="label">Phone (call/WhatsApp) *</label>
+              <!-- pattern: simple international number validation -->
+              <input id="phone" name="phone" type="tel" required placeholder="+91-XXXXXXXXXX" pattern="^\+?[0-9\-\s]{7,20}$" />
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:10px">
+            <div class="field">
+              <label for="email" class="label">Email *</label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label for="guests" class="label">Number of Guests *</label>
+              <select id="guests" name="guests" required>
+                <option value="">Select</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6+</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:10px">
+            <div class="field">
+              <label for="date" class="label">Date *</label>
+              <input id="date" name="date" type="date" required />
+            </div>
+            <div class="field">
+              <label for="time" class="label">Time *</label>
+              <input id="time" name="time" type="time" required />
+            </div>
+          </div>
+
+          <div style="margin-top:10px">
+            <label for="requests" class="label">Special Requests</label>
+            <textarea id="requests" name="requests" placeholder="Allergies, celebrations, seating preferences..."></textarea>
+          </div>
+
+          <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+            <input id="consent" name="consent" type="checkbox" required />
+            <label for="consent" class="muted">I consent to Vennila Restaurant contacting me about this reservation.</label>
+          </div>
+
+          <!-- Step 10: Auto-reply message (instant) will be simulated by JS and shown below on successful submit. -->
+          <div id="formMessage" style="margin-top:12px;display:none" role="status"></div>
+
+          <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+            <button class="primary" type="submit">Send Reservation</button>
+            <small class="note">Typical reply time: within 24 hours (business days)</small>
+          </div>
+
+          <small class="footer-line">For urgent or same-day bookings, please call or WhatsApp us directly.</small>
+        </form>
+
+        <hr style="margin:16px 0">
+
+        <!-- Step 11: Map (replace the src with your actual Google Maps embed code) -->
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>Find us</strong>
+            <a id="directionsBtn" href="#" target="_blank" rel="noopener" class="muted">Get Directions</a>
+          </div>
+
+          <div class="map-wrap" style="margin-top:8px">
+            <!-- REPLACE the src below with your real Google Maps embed link from Google Maps "Share -> Embed a map" -->
+            <iframe id="mapIframe" title="Vennila Restaurant map" src="https://www.google.com/maps/embed?pb=!1m18!2m..." width="100%" height="100%" style="border:0" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+
+          <small class="muted" style="display:block;margin-top:8px">Near: [Landmark]. Free parking available.</small>
+        </div>
+
+      </section>
+
+      <!-- Right column: contact details, socials, catering info -->
+      <aside class="card" aria-labelledby="details-heading">
+        <h3 id="details-heading">Contact Details</h3>
+
+        <ul class="info-list" style="margin-top:8px">
+          <!-- Step 3: Address -->
+          <li class="info-item">
+            <div class="label">Address</div>
+            <div class="muted">Vennila Restaurant, [Street Name], [Area], [City] — [PINCODE]</div>
+          </li>
+
+          <!-- Step 4: Phone -->
+          <li class="info-item">
+            <div class="label">Phone (Call/WhatsApp)</div>
+            <div><a href="tel:+91-XXXXXXXXXX">+91-XXXXXXXXXX</a> · <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a></div>
+          </li>
+
+          <!-- Step 5: Email -->
+          <li class="info-item">
+            <div class="label">Email</div>
+            <div><a href="mailto:contact@vennilarestaurant.com">contact@vennilarestaurant.com</a></div>
+          </li>
+
+          <!-- Step 6: Opening hours -->
+          <li class="info-item">
+            <div class="label">Opening Hours</div>
+            <div class="muted">Mon–Sun: 8:00 AM – 11:00 PM</div>
+          </li>
+
+          <!-- Step 13: Catering & events -->
+          <li class="info-item">
+            <div class="label">Catering & Events</div>
+            <div class="muted">Email: <a href="mailto:events@vennilarestaurant.com">events@vennilarestaurant.com</a> · Phone: <a href="tel:+91-XXXXXXXXXX">+91-XXXXXXXXXX</a></div>
+          </li>
+
+          <!-- Step 15: Accessibility note -->
+          <li class="info-item">
+            <div class="label">Accessibility</div>
+            <div class="muted">Wheelchair accessible entrance and seating available.</div>
+          </li>
+
+          <!-- Step 14: Parking & directions -->
+          <li class="info-item">
+            <div class="label">Parking</div>
+            <div class="muted">Free parking available. Nearest landmark: [Landmark].</div>
+          </li>
+
+          <!-- Step 16: Feedback & reviews -->
+          <li class="info-item">
+            <div class="label">Feedback & Reviews</div>
+            <div class="muted">Leave feedback on <a href="#" target="_blank" rel="noopener">Google</a> or <a href="#" target="_blank" rel="noopener">Facebook</a>.</div>
+          </li>
+
+          <!-- Step 17: After-hours / emergency bookings -->
+          <li class="info-item">
+            <div class="label">After-hours</div>
+            <div class="muted">Use WhatsApp or email for next-day bookings and urgent enquiries.</div>
+          </li>
+
+        </ul>
+
+        <hr style="margin:12px 0">
+
+        <!-- Step 12: Social links -->
+        <div>
+          <strong>Follow Us</strong>
+          <div class="socials" style="margin-top:8px">
+            <a href="#" target="_blank" rel="noopener" aria-label="Vennila on Instagram">Instagram</a>
+            <a href="#" target="_blank" rel="noopener" aria-label="Vennila on Facebook">Facebook</a>
+            <a href="#" target="_blank" rel="noopener" aria-label="Vennila on X">X</a>
+          </div>
+        </div>
+
+        <hr style="margin:12px 0">
+
+        <!-- Step 20: Footer CTA - Newsletter subscription -->
+        <div>
+          <strong>Subscribe</strong>
+          <form id="newsletterForm" style="margin-top:8px">
+            <input id="newsletterEmail" type="email" placeholder="Your email" required />
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button class="primary" type="submit">Subscribe</button>
+            </div>
+            <small class="muted">Get news, offers & events — no spam.</small>
+          </form>
+        </div>
+
+        <!-- Step 18: Privacy note -->
+        <p class="footer-line" style="margin-top:12px">We respect your privacy — your details are used only to process your request.</p>
+
+      </aside>
+    </main>
+
+  </div>
+
+  <!-- Step 19: Contact support promise (also shown near submit button) is already present in the form small text. -->
+
+  <!-- JavaScript: form handling, validation, and simulated auto-reply -->
+  <script>
+    // Utility: format address for Google directions
+    const ADDRESS = encodeURIComponent('Vennila Restaurant, [Street Name], [Area], [City]');
+    document.getElementById('directionsBtn').href = `https://www.google.com/maps/dir/?api=1&destination=${ADDRESS}`;
+
+    // Set minimum date for date picker to today (prevents past dates)
+    const dateInput = document.getElementById('date');
+    if(dateInput){
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth()+1).padStart(2,'0');
+      const dd = String(today.getDate()).padStart(2,'0');
+      dateInput.min = `${yyyy}-${mm}-${dd}`;
+    }
+
+    // Handle contact form submit
+    const form = document.getElementById('contactForm');
+    const msgBox = document.getElementById('formMessage');
+
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+
+      // simple HTML5 validity check
+      if(!form.checkValidity()){
+        form.reportValidity();
+        return;
+      }
+
+      const submitBtn = form.querySelector('button[type=submit]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      // Gather form data
+      const data = {
+        name: form.name.value.trim(),
+        phone: form.phone.value.trim(),
+        email: form.email.value.trim(),
+        guests: form.guests.value,
+        date: form.date.value,
+        time: form.time.value,
+        requests: form.requests.value.trim()
+      };
+
+      // TODO: Replace this simulated request with a real POST to your server endpoint (Step 9 server-side)
+      // Example: await fetch('/api/reservations', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) })
+
+      console.log('Reservation data (simulate send):', data);
+
+      // Simulate server response delay
+      setTimeout(()=>{
+        // Step 10: Show auto-reply message (instant) — simulated here
+        msgBox.style.display = 'block';
+        msgBox.className = 'success';
+        msgBox.textContent = 'Thanks for contacting Vennila — we\'ll respond within 24 hours.';
+
+        // Reset form after a successful send
+        form.reset();
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Reservation';
+
+        // Optionally: show a browser alert / or send the user an email via backend
+      }, 900);
+
+    });
+
+    // Newsletter subscription handler
+    document.getElementById('newsletterForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const email = document.getElementById('newsletterEmail').value.trim();
+      if(!email) { alert('Please enter an email'); return; }
+
+      // TODO: send newsletter email to your mailing list provider (Mailchimp, Brevo, etc.)
+      console.log('Newsletter sign-up:', email);
+      alert('Thanks — you are subscribed!');
+      this.reset();
+    });
+
+  </script>
+</body>
+</html>
